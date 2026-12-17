@@ -22,14 +22,14 @@ public sealed class ScanEngine
 
     private static readonly (string Pattern, string Category, string Severity, string Description)[] Rules =
     [
-        (@"(?i)Invoke-Expression\\s+.*(DownloadString|WebClient)", "PowerShell download-and-execute", "High", "Скрипт загружает содержимое из сети и передаёт его на выполнение."),
-        (@"(?i)(FromBase64String|base64\\s+-d).{0,180}(Invoke-Expression|iex|powershell)", "Encoded command execution", "High", "Закодированные данные могут быть преобразованы и запущены как команда."),
-        (@"(?i)WScript\\.Shell.{0,200}Run\\s*\\(", "Script process launch", "Medium", "Скрипт запускает внешнюю программу через WScript."),
-        (@"(?i)Add-MpPreference\\s+-Exclusion(Path|Process)", "Defender exclusion change", "High", "Код пытается добавить исключение в Microsoft Defender."),
-        (@"(?i)Set-MpPreference.{0,100}DisableRealtimeMonitoring\\s+\\$true", "Defender protection change", "High", "Обнаружена команда отключения защиты Microsoft Defender."),
+        (@"(?i)Invoke-Expression\s+.*(DownloadString|WebClient)", "PowerShell download-and-execute", "High", "Скрипт загружает содержимое из сети и передаёт его на выполнение."),
+        (@"(?i)(FromBase64String|base64\s+-d).{0,180}(Invoke-Expression|iex|powershell)", "Encoded command execution", "High", "Закодированные данные могут быть преобразованы и запущены как команда."),
+        (@"(?i)WScript\.Shell.{0,200}Run\s*\(", "Script process launch", "Medium", "Скрипт запускает внешнюю программу через WScript."),
+        (@"(?i)Add-MpPreference\s+-Exclusion(Path|Process)", "Defender exclusion change", "High", "Код пытается добавить исключение в Microsoft Defender."),
+        (@"(?i)Set-MpPreference.{0,100}DisableRealtimeMonitoring\s+\$true", "Defender protection change", "High", "Обнаружена команда отключения защиты Microsoft Defender."),
         (@"(?i)VirtualAlloc|WriteProcessMemory|CreateRemoteThread", "Process memory manipulation", "Medium", "Используются API, которые могут встречаться в инжекторах и вредоносных программах."),
-        (@"(?i)https?://[^\\s""']+.{0,120}(download|payload|\\.exe)", "Suspicious download reference", "Low", "Найдена ссылка, похожая на загрузку исполняемого содержимого."),
-        (@"(?i)eval\\s*\\(\\s*(atob|unescape|decodeURIComponent)", "Obfuscated script execution", "Medium", "Код выполняет динамически декодируемую строку.")
+        (@"(?i)https?://[^\s""']+.{0,120}(download|payload|\.exe)", "Suspicious download reference", "Low", "Найдена ссылка, похожая на загрузку исполняемого содержимого."),
+        (@"(?i)eval\s*\(\s*(atob|unescape|decodeURIComponent)", "Obfuscated script execution", "Medium", "Код выполняет динамически декодируемую строку.")
     ];
 
     public async Task<IReadOnlyList<ScanFinding>> ScanAsync(
@@ -92,7 +92,7 @@ public sealed class ScanEngine
         }
         catch { return results; }
 
-        var lines = text.Split('\\n');
+        var lines = text.Split('\n');
         for (int i = 0; i < lines.Length; i++)
         {
             string line = lines[i].Trim();
